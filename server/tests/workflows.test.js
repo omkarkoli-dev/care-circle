@@ -1,4 +1,4 @@
-const { describe, it, expect, afterAll } = require('vitest');
+import { describe, it, expect, afterAll } from 'vitest';
 const { createTestContext, loginAs } = require('./setup');
 const { closeDb } = require('../src/config/database');
 

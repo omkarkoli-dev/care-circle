@@ -1,4 +1,4 @@
-const { describe, it, expect, afterAll } = require('vitest');
+import { describe, it, expect, afterAll } from 'vitest';
 const request = require('supertest');
 const { createTestContext } = require('./setup');
 const { closeDb } = require('../src/config/database');
@@ -41,5 +41,16 @@ describe('Health & Public Reference Endpoints', () => {
     expect(helplines.body.helplines.some((h) => h.phone_number === '112')).toBe(true);
     expect(articles.status).toBe(200);
     expect(articles.body.articles.length).toBeGreaterThan(0);
+  });
+
+  it('supports unified global search across hospitals, schemes, helplines, and articles', async () => {
+    const emptyRes = await request(app).get('/api/v1/search');
+    expect(emptyRes.status).toBe(200);
+    expect(emptyRes.body.totalCount).toBe(0);
+
+    const schemeRes = await request(app).get('/api/v1/search?q=Ayushman');
+    expect(schemeRes.status).toBe(200);
+    expect(schemeRes.body.results.schemes.length).toBeGreaterThan(0);
+    expect(schemeRes.body.totalCount).toBeGreaterThan(0);
   });
 });

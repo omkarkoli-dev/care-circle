@@ -13,13 +13,23 @@ function createApp() {
   const app = express();
   const db = getDb();
 
+  if (config.isProduction || config.isVercel) {
+    app.set('trust proxy', 1);
+  }
+
   // Security headers
   app.use(helmet());
 
-  // Strict single-origin CORS for local development (never '*' with credentials)
+  // Strict single-origin CORS (supports localhost dev and Vercel preview/production URLs)
+  const allowedOrigins = [config.appOrigin, config.vercelOrigin].filter(Boolean);
   app.use(
     cors({
-      origin: config.appOrigin,
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Not allowed by CORS'));
+      },
       credentials: true,
     })
   );

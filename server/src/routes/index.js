@@ -10,6 +10,7 @@ const hospitalsCtrl = require('../controllers/hospitals.controller');
 const schemesCtrl = require('../controllers/schemes.controller');
 const helplinesCtrl = require('../controllers/helplines.controller');
 const articlesCtrl = require('../controllers/articles.controller');
+const searchCtrl = require('../controllers/search.controller');
 const requestsCtrl = require('../controllers/requests.controller');
 const remindersCtrl = require('../controllers/reminders.controller');
 const volunteersCtrl = require('../controllers/volunteers.controller');
@@ -35,6 +36,7 @@ router.get('/schemes/:slug', schemesCtrl.getSchemeBySlug);
 router.get('/helplines', helplinesCtrl.listHelplines);
 router.get('/articles', articlesCtrl.listArticles);
 router.get('/articles/:slug', articlesCtrl.getArticleBySlug);
+router.get('/search', searchCtrl.searchAll);
 
 // Authentication & Profile Endpoints
 router.get('/auth/csrf-token', authCtrl.getCsrfToken);

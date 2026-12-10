@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { apiFetch } from '../services/api';
+import SchemeDocumentChecklist from '../components/SchemeDocumentChecklist';
 
 export default function SchemeDetail() {
   const { slug } = useParams();
@@ -57,6 +58,8 @@ export default function SchemeDetail() {
           <p>{scheme.documents_summary}</p>
           <p className="muted">Note: Document requirements may vary by state or beneficiary category.</p>
         </div>
+
+        <SchemeDocumentChecklist scheme={scheme} />
 
         <div>
           <h2>How to Check or Apply Officially</h2>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../services/api';
+import SchemeEligibilityFinder from '../components/SchemeEligibilityFinder';
 
 export default function Schemes() {
   const [schemes, setSchemes] = useState([]);
@@ -29,6 +30,7 @@ export default function Schemes() {
       </div>
 
       {error && <div className="banner banner-danger">{error}</div>}
+      {!loading && schemes.length > 0 && <SchemeEligibilityFinder schemes={schemes} />}
       {loading ? (
         <p>Loading health schemes...</p>
       ) : (

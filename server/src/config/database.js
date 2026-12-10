@@ -1,7 +1,33 @@
 const fs = require('fs');
 const path = require('path');
-const Database = require('better-sqlite3');
 const config = require('./env');
+
+function createDatabase(dbPath) {
+  try {
+    const BetterSqlite3 = require('better-sqlite3');
+    return new BetterSqlite3(dbPath);
+  } catch (_err) {
+    // Fallback to Node.js built-in node:sqlite (Node 22.5+ / 26+) when native bindings are unavailable
+    const { DatabaseSync } = require('node:sqlite');
+    const db = new DatabaseSync(dbPath);
+    const origPrepare = db.prepare.bind(db);
+    db.prepare = (sql, options = {}) =>
+      origPrepare(sql, { allowUnknownNamedParameters: true, ...options });
+    db.pragma = (statement) => db.exec(`PRAGMA ${statement};`);
+    db.transaction = (fn) => (...args) => {
+      db.exec('BEGIN');
+      try {
+        const result = fn(...args);
+        db.exec('COMMIT');
+        return result;
+      } catch (err) {
+        db.exec('ROLLBACK');
+        throw err;
+      }
+    };
+    return db;
+  }
+}
 
 let dbInstance = null;
 
@@ -14,7 +40,7 @@ function initDatabase(customPath) {
     }
   }
 
-  const db = new Database(dbPath);
+  const db = createDatabase(dbPath);
   db.pragma('foreign_keys = ON');
   if (dbPath !== ':memory:') {
     db.pragma('journal_mode = WAL');

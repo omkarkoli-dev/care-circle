@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import QuickEmergencyFab from '../components/QuickEmergencyFab';
+import CommandPalette from '../components/CommandPalette';
 
 export default function MainLayout() {
   const location = useLocation();
@@ -15,6 +16,7 @@ export default function MainLayout() {
         </div>
       </main>
       <QuickEmergencyFab />
+      <CommandPalette />
       <Footer />
     </>
   );

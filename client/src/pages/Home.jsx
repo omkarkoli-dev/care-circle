@@ -5,6 +5,7 @@ import { FACILITY_TYPE_LABELS } from '../utils/formatters';
 import { useReveal } from '../hooks/useReveal';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import SkeletonCard from '../components/SkeletonCard';
+import { openCommandPalette } from '../components/CommandPalette';
 
 const SERVICES = [
   {
@@ -78,7 +79,7 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-heading">
         <div>
           <span className="hero-eyebrow">
-            <span aria-hidden="true">✦</span> CINNOVA • Local-First Neighbourhood Care
+            <span aria-hidden="true">✦</span> CareCircle v2.0 • Local-First Neighbourhood Care
           </span>
           <h1 id="hero-heading">Your Health, Your Community, Our Care.</h1>
           <p className="lead">
@@ -87,9 +88,12 @@ export default function Home() {
             in one calm, accessible place.
           </p>
           <div className="btn-group">
-            <Link to="/hospitals" className="btn btn-primary">Explore Hospitals</Link>
+            <button type="button" className="btn btn-primary" onClick={openCommandPalette}>
+              🔍 Quick Search (Ctrl+K)
+            </button>
+            <Link to="/hospitals" className="btn btn-outline">Explore Hospitals</Link>
             <Link to="/emergency" className="btn btn-danger">Emergency Help</Link>
-            <Link to="/community-help" className="btn btn-secondary">Request Assistance</Link>
+            <Link to="/schemes" className="btn btn-secondary">Scheme Finder</Link>
           </div>
         </div>
         <div className="hero-visual-frame">

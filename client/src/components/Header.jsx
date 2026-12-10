@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import AccessibilityBar from './AccessibilityBar';
+import { openCommandPalette } from './CommandPalette';
 
 export default function Header() {
   const { user, logout } = useAuth();
@@ -33,6 +34,20 @@ export default function Header() {
             </span>
             <span>CareCircle</span>
           </Link>
+
+          <button
+            type="button"
+            className="cmd-trigger-btn"
+            onClick={() => {
+              close();
+              openCommandPalette();
+            }}
+            aria-label="Open global search (Ctrl+K)"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span className="cmd-trigger-label">Search</span>
+            <kbd className="cmd-kbd">Ctrl+K</kbd>
+          </button>
 
           <button
             type="button"
