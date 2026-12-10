@@ -102,14 +102,17 @@ npm run build
 
 ---
 
-## Deploying to Vercel
+## Deploying to Vercel (Multi-Service Project)
 
-CareCircle v2.0 includes [vercel.json](vercel.json) and a serverless Express entrypoint at [api/index.js](api/index.js) for zero-config deployment on Vercel:
+CareCircle v2.0 is configured in [vercel.json](vercel.json) as a multi-service Vercel project:
+- **`client`** (`root: "client"`, `framework: "vite"`): Serves the React + Vite frontend at `/(.*)`.
+- **`server`** (`root: "server"`, `framework: "express"`, `entrypoint: "src/server.js"`): Serves the Express REST API at `/api/(.*)`.
 
-1. Push this repository to GitHub/GitLab/Bitbucket and import it in the **Vercel Dashboard** (or run `vercel` CLI from the project root).
+### Quick Deployment Steps
+1. Push this repository to GitHub/GitLab/Bitbucket and import it in the **Vercel Dashboard** (or test locally with `vercel dev`).
 2. Set the **Node.js Version** in Vercel Project Settings to **22.x** (or higher) so built-in `node:sqlite` is available without native compilation.
 3. Add a `SESSION_SECRET` environment variable (at least 32 random characters) in Vercel Project Settings → Environment Variables.
-4. Deploy — Vercel will build `client/dist` and route `/api/*` requests to `api/index.js`, automatically initializing `/tmp/carecircle.db` with synthetic demo data on cold start.
+4. Deploy — Vercel builds each service independently and routes `/api/*` to `server` and all other paths to `client`. On cold start, `server` initializes `/tmp/carecircle.db` with synthetic demo data.
 
 > **Vercel SQLite Note:** On Vercel serverless functions, `/tmp/carecircle.db` is ephemeral across cold starts and separate lambda instances. This is ideal for live demos and prototype reviews; for persistent multi-user cloud storage, connect an external database such as Postgres or Turso.
 

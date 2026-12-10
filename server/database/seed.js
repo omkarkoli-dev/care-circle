@@ -7,7 +7,9 @@ const { generateId, generatePublicReference } = require('../src/utils/crypto');
 function seedDatabase(db) {
   runMigrations(db);
 
-  const demoPath = path.resolve(__dirname, '../../data/seed/demo-data.json');
+  const repoDemoPath = path.resolve(__dirname, '../../data/seed/demo-data.json');
+  const localDemoPath = path.resolve(__dirname, './demo-data.json');
+  const demoPath = fs.existsSync(repoDemoPath) ? repoDemoPath : localDemoPath;
   const demo = JSON.parse(fs.readFileSync(demoPath, 'utf8'));
 
   const hash = (pw) => bcrypt.hashSync(pw, 10);
